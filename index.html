@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mood Disorders Lecture - HGAL Academy</title>
+    <!-- Importing Merriweather font for a premium, readable experience -->
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* * DESIGN THEME: Deep charcoal/black gradient, smooth continuous flow.
+         */
+        body {
+            font-family: 'Merriweather', serif;
+            font-size: 26px;
+            background-color: #0d0f12;
+            background-image: linear-gradient(160deg, #13171f 0%, #0d0f12 50%, #11141a 100%);
+            color: #e2e8f0;
+            margin: 0;
+            padding: 0;
+            line-height: 2.1;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Scroll Progress Bar at the top */
+        #progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.05);
+            z-index: 1000;
+        }
+
+        #progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #4fd1c5, #63b3ed, #b794f4);
+            width: 0%;
+            border-radius: 0 3px 3px 0;
+            transition: width 0.1s ease-out;
+        }
+
+        /* Main Content Container */
+        .chat-container {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 60px 20px 150px 20px;
+            box-sizing: border-box;
+        }
+
+        /* Logo Styling */
+        .logo-wrapper {
+            text-align: center;
+            margin-bottom: 60px;
+            padding-top: 20px;
+        }
+
+        .logo {
+            width: 100%;
+            max-width: 600px; /* Kept large and obvious */
+            filter: drop-shadow(0 4px 15px rgba(255, 255, 255, 0.1));
+        }
+
+        /* Typography & Paragraphs */
+        p {
+            margin-bottom: 45px; /* Generous paragraph spacing */
+            color: #d1d5db;
+        }
+
+        strong, .accent {
+            color: #63b3ed; /* Subtle, visually appealing accent color */
+            font-weight: 700;
+        }
+
+        .highlight {
+            color: #f6e05e; /* Secondary accent for numbers and key terms */
+            font-weight: 700;
+        }
+
+        /* Continuous text flow styling - no boxes or cards */
+        .message-block {
+            margin-bottom: 20px;
+        }
+
+        /* Subtle Popping Animation on Scroll */
+        .scroll-anim {
+            opacity: 0;
+            transform: translateY(30px) scale(0.98);
+            transition: opacity 0.7s ease-out, transform 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            will-change: opacity, transform;
+        }
+
+        .scroll-anim.is-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* VIP Notice Button */
+        .vip-notice-container {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .vip-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #f687b3, #b83280);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 18px 45px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 24px;
+            box-shadow: 0 10px 25px rgba(184, 50, 128, 0.4);
+            animation: pulse-glow 2s infinite;
+            margin-top: 20px;
+            transition: transform 0.2s;
+        }
+
+        .vip-button:active {
+            transform: scale(0.95);
+        }
+
+        @keyframes pulse-glow {
+            0% {
+                box-shadow: 0 0 0 0 rgba(246, 135, 179, 0.7);
+                transform: scale(1);
+            }
+            50% {
+                box-shadow: 0 0 0 15px rgba(246, 135, 179, 0);
+                transform: scale(1.03);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(246, 135, 179, 0);
+                transform: scale(1);
+            }
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            body {
+                font-size: 22px; /* Slightly smaller on mobile but still very readable */
+                line-height: 1.9;
+            }
+            .chat-container {
+                padding: 40px 15px 100px 15px;
+            }
+            .vip-button {
+                font-size: 20px;
+                padding: 15px 35px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Scroll Progress Bar -->
+    <div id="progress-container">
+        <div id="progress-bar"></div>
+    </div>
+
+    <div class="chat-container">
+        
+        <!-- Top Center Logo -->
+        <div class="logo-wrapper scroll-anim">
+            <img src="https://i.imgur.com/eP0BFrd.png" alt="HGAL Academy Logo" class="logo">
+        </div>
+
+        <!-- Lecture Content -->
+        <div class="message-block scroll-anim">
+            <p>Welcome to this lecture! 👋 Right now, we shall dive into a very fascinating and important topic in human health called <strong class="accent">Mood Disorders</strong>. I want you to imagine your brain like an incredibly smart computer that controls not just what you think, but also how you <em>feel</em>. Sometimes, the settings on that computer can get stuck on a volume that is either way too low, or way too high! 🧠💻</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>First, let's look at how doctors organize these conditions. Think of a big, official rulebook that doctors all over the world use to understand illnesses. This rulebook is called the <strong class="accent">ICD-10</strong>. According to the ICD-10 (specifically in a section called F3), mood disorders are sorted into six main categories: 📚</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>1️⃣ <strong class="highlight">Manic episode</strong> (when the brain's energy is turned up way too high). <br>
+               2️⃣ <strong class="highlight">Depressive episode</strong> (when the energy and mood drop very low). <br>
+               3️⃣ <strong class="highlight">Bipolar mood (affective) disorders</strong> (when a person swings back and forth between high and low moods). <br>
+               4️⃣ <strong class="highlight">Recurrent depressive disorder</strong> (when the low moods keep coming back). <br>
+               5️⃣ <strong class="highlight">Persistent mood disorder</strong> (a long-lasting mood issue, which includes specific types called cyclothymia and dysthymia). <br>
+               6️⃣ <strong class="highlight">Other mood disorders</strong>.</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>Okay, let’s now move on to the big question: <em>Why do these happen?</em> What causes mood disorders? 🕵️‍♂️ Well, the exact, perfect answer is still a bit of a mystery. The complete etiology (which is a fancy word for "cause") is currently unknown. However, scientists have come up with several very strong theories to explain it. Let's break them down!</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>We will start with the <strong class="accent">Biological Theories</strong> 🧬. This is all about how your body is built. The first biological idea is the <strong class="accent">Genetic hypothesis</strong>. This simply means that your genes—the instructions passed down from your parents—play a huge role. Genetic factors are very important in predisposing (or making someone more likely to get) a mood disorder.</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>Let's look at some numbers to show how true this is! For a normal person without a family history, the lifetime risk of getting bipolar mood disorder is <strong class="highlight">7 percent</strong>. But, if you look at the first-degree relatives (like parents, kids, or siblings) of a patient with this disorder, their risk jumps up to <strong class="highlight">25 percent</strong>! 📈</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>It gets even more interesting with parents and children. The lifetime risk for a child who has <em>one</em> parent with a mood disorder is <strong class="highlight">27 percent</strong>. If <em>both</em> parents have a mood disorder, the risk for their child shoots all the way up to <strong class="highlight">74 percent</strong>. 👨‍👩‍👧‍👦</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>And what about twins? 👯‍♂️ Scientists look at monozygotic twins (identical twins who share 100% of their genes) and dizygotic twins (fraternal twins who are just like regular siblings). If one identical twin has it, there is a <strong class="highlight">65 percent</strong> chance (concordance rate) the other will too. For fraternal twins, it’s only <strong class="highlight">15 percent</strong>. This proves genes are a major key!</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>The second biological idea is the <strong class="accent">Biochemical theory</strong> 🧪. Inside your brain, there are tiny chemical messengers running around called neurotransmitters. A deficiency (meaning not having enough) of messengers called <strong>norepinephrine</strong> and <strong>serotonin</strong> has been found in depressed patients. On the flip side, these same chemicals are elevated (too high) when someone is in mania! Other brain chemicals like Dopamine, GABA, and acetylcholine are also presumably involved in this balancing act. ⚖️</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>Now that we understand the biology, let’s talk about the <strong class="accent">Psychosocial Theories</strong> 🧠💬. These look at how our minds and the world around us affect our mood. </p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>First is the <strong class="accent">Psychoanalytic theory</strong>. A famous psychologist named Sigmund Freud suggested back in 1957 that depression happens when someone loses a "loved object" (like a person or something very dear to them). He also believed it was connected to getting stuck (fixation) in a very early stage of childhood development called the oral sadistic phase. In this specific model, being hyper or manic is viewed as a person's mind trying to deny or run away from their depression. 🏃‍♂️💨</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>Next is the <strong class="accent">Behavioural theory</strong>. Imagine trying really hard to build a block tower, and someone keeps knocking it down no matter what you do. Eventually, you might just give up, right? 🧱 This theory connects depressive feelings to the experience of uncontrollable events. According to this model, depression is conditioned (or learned) by going through repeated losses in the past.</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>Let’s now dive into the <strong class="accent">Cognitive theory</strong>. "Cognition" is just a big word for how we think. This theory says depression is caused by negative cognitions—like putting on a pair of very dark sunglasses where everything looks gloomy. 🕶️ It includes three main things: <br>
+            • Negative expectations of the environment (thinking the world is bad). <br>
+            • Negative expectations of the self (thinking "I am not good enough"). <br>
+            • Negative expectations of the future (thinking things will never get better).</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>These cognitive distortions (twisted thoughts) happen because of a defect in how a person's thinking develops. Because of these dark thoughts, the individual starts to feel inadequate, worthless, and rejected by others. 🌧️</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>The last psychosocial idea is the <strong class="accent">Sociological theory</strong>. This focuses on stressful life events in the real world. Things like a death in the family, a stressful marriage, or a huge financial loss right before the disease starts (or before a relapse) probably have a formative effect in triggering the disorder. 📉</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>Okay, we are making great progress! At this point, it’s important to consider one specific type of mood disorder in detail. Let's look closely at a <strong class="accent">Manic episode</strong> (often just called Mania). ⚡</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>Mania refers to a syndrome (a collection of symptoms) where the central features are over-activity, a huge mood change (which could be feeling super elated and joyful, or feeling very irritable and cranky), and self-important ideas (feeling like you are the most powerful or important person in the room). 🦸‍♂️</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>How common is this? The lifetime risk of a manic episode is about <strong class="highlight">0.8 to 1 percent</strong>. Usually, this disorder happens in episodes that last about <strong class="highlight">3 to 4 months</strong>. The good news is that after the episode, it is usually followed by a complete recovery! 🌟</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>According to the ICD-10 rulebook we talked about earlier, Mania is classified into a few types: <br>
+            • Hypomania (a milder form of mania) <br>
+            • Mania without psychotic symptoms <br>
+            • Mania with psychotic symptoms (where the person might lose touch with reality) <br>
+            • Manic episode unspecified.</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>Next, we’ll look at the <strong class="accent">Clinical Features</strong>. If a doctor is trying to spot an acute manic episode, they look for specific signs that must last for at least <strong class="highlight">one whole week</strong>. Let's break down exactly what those signs look like. 🩺</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>First, let's look at the mood. A person in mania will have an <strong class="accent">Elevated, Expansive or Irritable Mood</strong>. <br>
+            The elevated (high) mood in mania actually happens in four stages, depending on how severe the episode is. Think of it like a staircase: 📶</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>• <strong>Euphoria (Stage I):</strong> An increased sense of psychological well-being and happiness. They feel great, but their happiness doesn't really match what is actually happening around them. 🎈<br>
+            • <strong>Elation (Stage II):</strong> A moderate elevation of mood along with increased psychomotor activity (meaning their body is moving more, and they have extra energy). ✨<br>
+            • <strong>Exaltation (Stage III):</strong> An intense elevation of mood. Here, they might experience delusions of grandeur (believing they have magical powers, immense wealth, or extreme importance). 👑<br>
+            • <strong>Ecstasy (Stage IV):</strong> A severe elevation of mood. This is an intense sense of rapture or blissfulness. You will see this in what doctors call "delirious or stuporous mania." 🌠</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>Sometimes, instead of being happy, the mood is <strong class="accent">Expansive</strong>. This means they have an unceasing and unselective enthusiasm for interacting with people and the surrounding environment. They want to talk to everyone and do everything, all the time! 🗣️🌍</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>On the other hand, an <strong class="accent">irritable mood</strong> may be predominant. They might get very angry or cranky, especially if someone tries to stop them from doing exactly what they want to do. You might also see rapid, short-lasting shifts—their mood can snap from euphoria to sudden depression or anger in a flash! 😡😢😄</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>Now that we understand their mood, let’s talk about their <strong class="accent">Psychomotor Activity</strong>. A person in mania experiences increased psychomotor activity. This ranges from simply being overactive and restless, all the way to manic excitement. The person gets involved in ceaseless, non-stop activity. However, these activities are goal-oriented and based on whatever is happening in their external environment cues. 🏃‍♀️💨</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>What happens to their <strong class="accent">Speech and Thought</strong>? It gets incredibly fast! 🏎️💭<br>
+            • <strong>Flight of ideas:</strong> Their thoughts are racing in their mind. When they talk, they have rapid shifts from one topic to another, jumping from idea to idea before finishing a sentence.<br>
+            • <strong>Pressure of speech:</strong> Their speech is forceful, strong, and very difficult to interrupt. It's like words are pouring out of a fire hose! They might use playful language, punning, rhyming, joking, teasing, and they usually speak very loudly. 📢</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>Their thoughts might also include <strong>Delusions of grandeur</strong> (thinking they are a king or a billionaire) or <strong>Delusions of persecution</strong> (thinking people are secretly out to get them). They also suffer from intense <strong>distractibility</strong>, where every little noise or movement pulls their attention away. 🦋</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>Let's look at some <strong class="accent">Other Features</strong> that happen during a manic episode. <br>
+            • Increased sociabilities (wanting to be around everyone). 🤝<br>
+            • Impulsive behaviour (acting without thinking). 🚦<br>
+            • Disinhibition (losing the normal brakes that stop us from doing embarrassing things). 🙈<br>
+            • Hypersexual and promiscuous behaviour.</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>Because they have <strong class="accent">poor judgment</strong>, they might engage in high-risk activities. This includes going on massive buying sprees, reckless driving, making foolish business investments, or just distributing their money and personal articles to completely unknown persons on the street! 💸🏎️</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>You might also notice them dressed up in very gaudy and flamboyant (loud, bright, over-the-top) clothes! 🎩👗 Though, if the mania becomes very severe, they might actually stop taking care of themselves completely (poor self-care).</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>Physically, they have a severely <strong class="accent">decreased need for sleep</strong>—often sleeping less than 3 hours a night, yet still feeling totally energized! 🦉 Their food intake is also decreased because they are simply too busy and over-active to sit down and eat. 🍽️ Add to this a decreased attention and concentration, poor judgment, and an absent insight (they genuinely do not believe they are sick or need help). 🛑</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>Okay, so how do we help someone going through this? Let’s now dive into the <strong class="accent">Treatment</strong>! 🏥</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>The first line of defense is <strong class="accent">Pharmacotherapy</strong> (which means using medicines to balance the brain chemicals). Here are the key medications doctors use: 💊<br>
+            • <strong class="highlight">Lithium:</strong> Given at doses of 900 to 2100 mg/day.<br>
+            • <strong class="highlight">Carbamazepine:</strong> Given at doses of 600 to 1800 mg/day.<br>
+            • <strong class="highlight">Sodium valproate:</strong> Given at doses of 600 to 2600 mg/day.<br>
+            • <strong>Other drugs:</strong> Doctors might also use Clonazepam, calcium channel blockers, and others to help calm the system down.</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>If the medicines aren't working fast enough, doctors have another amazing tool called <strong class="accent">Electroconvulsive Therapy (ECT)</strong>. ⚡ ECT can be safely used for acute manic excitement if the patient is not adequately responding to antipsychotic medicines and lithium. It acts like a gentle, medically controlled reset button for the brain.</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>Finally, there is <strong class="accent">Psychosocial Treatment</strong>. Healing isn't just about medicine; it's about the people around you too. Family and marital therapy is used to decrease intrafamilial (inside the family) and interpersonal difficulties. The goal is to reduce or modify stressors at home. The main purpose of this therapy is to ensure there is continuity of treatment and that the patient has adequate drug compliance (which means making sure they keep taking their medicine, since many patients feel "so great" they want to stop!). 🏡❤️</p>
+        </div>
+
+        <!-- NEW CONTINUATION STARTS HERE -->
+
+        <div class="message-block scroll-anim">
+            <p>Okay, let’s now move on to the flip side of the coin. Now that we understand what happens when the brain's energy goes too high, let's look at a <strong class="accent">Depressive episode</strong>. 🌧️</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>Depression is a widespread mental health problem affecting many people all over the world. To give you an idea of how common it is, the lifetime risk of depression in males is between <strong class="highlight">8 to 12 percent</strong>. For females, the risk is much higher, sitting at <strong class="highlight">20 to 26 percent</strong>. This means depression occurs twice as frequently in women as it does in men! 📊</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>Just like mania, doctors use the ICD-10 rulebook to classify depression into different levels: <br>
+            • Mild depression <br>
+            • Moderate depression <br>
+            • Severe depression <br>
+            • Severe depression with psychotic symptoms</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>Next, we’ll look at the <strong class="accent">Clinical Features</strong>. For a doctor to diagnose a typical depressive episode, these specific features must last for at least <strong class="highlight">two whole weeks</strong>. Let's explore what happens during this time. 🕰️</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>The most obvious sign is a <strong class="accent">Depressed mood</strong>. This is a deep sadness of mood or a complete loss of interest and loss of pleasure in almost all activities (doctors call this "pervasive sadness"). And it doesn't just come and go; it is present throughout the entire day (making it a "persistent sadness"). 😔</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>Then, we have <strong class="accent">Depressive cognitions</strong>, which means how the person is thinking. They might experience: <br>
+            • <strong>Hopelessness:</strong> A feeling of "no hope in the future" due to intense pessimism. <br>
+            • <strong>Helplessness:</strong> The patient feels that no help is possible, no matter what anyone tries. <br>
+            • <strong>Worthlessness:</strong> A feeling of being inadequate and inferior to everyone else. <br>
+            • <strong>Unreasonable guilt:</strong> They will blame themselves over tiny, trivial matters that happened way in the past. 🥀</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>Because of these dark thoughts, they may develop <strong class="accent">Suicidal thoughts</strong>. Ideas of hopelessness are often accompanied by the terrifying thought that life is no longer worth living, and that death would come as a welcome release. These gloomy preoccupations may unfortunately progress to thoughts of, and even plans for, suicide. 💔</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>Let's also look at their <strong class="accent">Psychomotor activity</strong>. Remember how in mania they moved too fast? In depression, psychomotor retardation is frequent. It's like they are moving in slow motion. The retarded patient thinks, walks, and acts very slowly. This slowing of thought is also reflected in the patient’s speech; questions are often answered after a very long delay and usually in a flat, monotonous voice. 🐢 <br>
+            However, in older patients, you might see the opposite: agitation is common, bringing with it marked anxiety, restlessness, and severe feelings of uneasiness. 😟</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>Sometimes, depression becomes so severe it brings <strong class="accent">Psychotic features</strong>. Some patients have delusions (false beliefs) and hallucinations (seeing or hearing things). When this happens, the disorder may be termed as "psychotic depression." These are often <em>mood congruent</em>—meaning they match the sad, depressive themes and reflect the patient’s dysphoric (unhappy) mood. For example, they might have nihilistic delusions (which is a big word meaning they believe a person, or even things, completely do not exist anymore!), delusions of guilt, or delusions of poverty. 👻</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>On rare occasions, some patients experience delusions and hallucinations that are NOT clearly related to depressive themes (this is called <em>mood incongruent</em>), for example, a delusion of control where they think someone else is controlling their body. When this happens, the prognosis (or the chance of getting better quickly) appears to be much worse. 🌪️</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>Now, depression doesn't just affect the mind; it affects the body too! These are the <strong class="accent">Somatic symptoms of depression</strong>. According to the ICD-10 (and in another rulebook called the DSM-IV, these are called “melancholic features”), a patient might show: <br>
+            • A significant decrease in appetite or weight. 📉<br>
+            • Early morning awakening, where they wake up at least 2 or more hours before their usual time. 🌅<br>
+            • Diurnal variation, which means their depression is at its absolute worst in the morning. ☀️<br>
+            • A pervasive lack of interest and a complete lack of reactivity to pleasurable stimuli (even their favorite things don't make them smile). <br>
+            • Psychomotor agitation or retardation. </p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>There are also <strong class="accent">Other Features</strong> to watch out for! These include: <br>
+            • Difficulties in thinking and concentration. 🧩<br>
+            • A subjective poor memory (feeling like they can't remember anything). <br>
+            • Menstrual or sexual disturbances. <br>
+            • Vague physical symptoms such as feeling intense fatigue, aching discomfort all over, constipation, and so on. 🤒</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>At this point, it’s important to consider how we help them. Let's talk about the <strong class="accent">Treatment</strong> for depression. 🧑‍⚕️</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>For <strong class="accent">Pharmacotherapy</strong>, medicines called Antidepressants are the absolute treatment of choice for a vast majority of depressive episodes. They help balance the brain's chemistry. 💊</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>Sometimes, if a patient has severe depression with a high suicidal risk, doctors use <strong class="accent">Electroconvulsive therapy (ECT)</strong>. This is the most important indication for using ECT, and it can save lives by quickly resetting the brain. ⚡</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>Medicine is great, but talking helps too! This brings us to <strong class="accent">Psychosocial Treatment</strong>. There are a few different types: <br><br>
+            • <strong>Cognitive therapy:</strong> This aims at correcting those negative depressive cognitions we talked about earlier (like hopelessness, worthlessness, helplessness, and pessimistic ideas). The therapist helps replace them with brand new, positive cognitive and behavioural responses! 🧠✨<br>
+            • <strong>Supportive psychotherapy:</strong> Various techniques are employed just to support the patient. This includes giving reassurance, allowing ventilation (letting them talk and get their feelings out), occupational therapy, relaxation techniques, and other fun activity therapies. 🎨🧘‍♀️<br>
+            • <strong>Group therapy:</strong> This is highly useful for mild cases of depression. In group therapy, negative feelings such as anxiety, anger, guilt, and despair are recognized together, and emotional growth is improved through the safe expression of their feelings with others. 🫂<br>
+            • <strong>Family therapy:</strong> Used to decrease intrafamilial (family) and interpersonal difficulties. The goal is to reduce or modify stressors at home, which may help in a faster and much more complete recovery. 🏡<br>
+            • <strong>Behaviour therapy:</strong> This is like going to a training camp for your mind! It includes social skills training, problem-solving techniques, assertiveness training (learning to stand up for yourself), self-control therapy, activity scheduling, and decision-making techniques. 🛠️</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>Now that we know how to treat it, let’s dive into the <strong class="accent">Course and Prognosis of Mood Disorders</strong>. "Course" means how long it lasts, and "Prognosis" means predicting how well the patient will recover. 📅</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>On average, a manic episode lasts for <strong class="highlight">3 to 4 months</strong>, while a depressive episode usually lasts a bit longer, for <strong class="highlight">4 to 9 months</strong>. ⏳</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>Doctors look for clues to see how well a patient might do. Here are the <strong class="accent">Good Prognostic Factors</strong> (signs that the patient will recover very well): <br>
+            • An abrupt or acute onset (meaning it started very suddenly). <br>
+            • Severe depression (surprisingly, severe forms sometimes respond very clearly to strong treatments). <br>
+            • Typical clinical features (no weird or unusual symptoms). <br>
+            • A well-adjusted premorbid personality (meaning the person was very healthy and handled life well before they got sick). <br>
+            • A good response to treatment. 🌟</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>On the other hand, there are <strong class="accent">Poor Prognostic Factors</strong> (signs that recovery might be tougher): <br>
+            • Double depression (we will explain what this means in a second!). <br>
+            • Co-morbid physical disease, personality disorders, or alcohol dependence (meaning they have other sicknesses or addictions at the same time). 🍷<br>
+            • Chronic ongoing stress in their life. <br>
+            • Poor drug compliance (refusing to take their medicine). 🚫💊<br>
+            • Marked hypochondriacal features (worrying obsessively about having other diseases) or having mood incongruent psychotic features. 📉</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>Next, we’ll look at a few <strong class="accent">Other mood disorders</strong> that you should know about. 📋</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>First is <strong class="accent">Bipolar Mood Disorder</strong>. This is characterized by recurrent episodes of <em>both</em> mania and depression happening in the exact same patient at different times. They swing from high to low! <br>
+            According to a rulebook called the DSM-IV, Bipolar mood disorders are further classified into two types: <br>
+            • <strong>Bipolar I:</strong> The patient experiences episodes of <em>severe</em> mania and <em>severe</em> depression. 🎢<br>
+            • <strong>Bipolar II:</strong> The patient experiences episodes of <em>hypomania</em> (a milder high) and <em>severe</em> depression. 📉</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>Then there is <strong class="accent">Recurrent Depressive Disorder</strong>. As the name suggests, this disorder is characterized by recurrent (repeating) depressive episodes. When a doctor looks at the current episode, they will specify if it is mild, moderate, severe, or severe with psychotic symptoms. 🔄</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>Finally, we have the <strong class="accent">Persistent Mood Disorders</strong>. These are very long-lasting. They are characterized by persistent mood symptoms that last for <strong class="highlight">more than 2 whole years</strong>! There are two main types here: <br><br>
+            • <strong class="highlight">Cyclothymia:</strong> This refers to a persistent instability in mood, where the person has numerous periods of mild elation (a little high) or mild depression (a little low), but it never reaches the severe extremes. 🌊<br>
+            • <strong class="highlight">Dysthymia:</strong> Also known as neurotic or reactive depression. This is a chronic, mild depressive state that persists for months or years. It is more common in females and usually starts (average age of onset) in their late third decade (meaning their late 20s). 🕰️</p>
+        </div>
+
+        <div class="message-block scroll-anim">
+            <p>Here is an important warning: Sometimes, a brand-new episode of major depression can suddenly drop in and become super-imposed right on top of an underlying neurotic depression (Dysthymia). When you have a major depression sitting on top of a mild chronic depression, doctors call this <strong class="accent">“double depression”</strong>. 🌧️⛈️</p>
+        </div>
+
+        <!-- Continuous VIP Notice Section (Maintained precisely at the end) -->
+        <div class="message-block scroll-anim vip-notice-container">
+            <p>Join our VIP if you're yet to, for more study materials and other bonuses (worth #115,000 ). <br> For more details click below <br><br> 👇</p>
+            <a href="https://tinyurl.com/2dbtvx2b" class="vip-button" target="_blank" rel="noopener noreferrer">Click Here</a>
+        </div>
+
+    </div>
+
+    <!-- JavaScript for scroll animations and progress bar -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // Scroll Progress Bar Logic
+            const progressBar = document.getElementById("progress-bar");
+            
+            window.addEventListener("scroll", () => {
+                const scrollTop = window.scrollY || document.documentElement.scrollTop;
+                const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrollPercentage = (scrollTop / scrollHeight) * 100;
+                progressBar.style.width = scrollPercentage + "%";
+            });
+
+            // Intersection Observer for the smooth pop-in animation on text
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px 0px -50px 0px', // Trigger slightly before the element hits the bottom
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        // Optional: Unobserve if we only want it to animate once
+                        // observer.unobserve(entry.target); 
+                    }
+                });
+            }, observerOptions);
+
+            // Select all elements with the class 'scroll-anim'
+            const animElements = document.querySelectorAll('.scroll-anim');
+            animElements.forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
